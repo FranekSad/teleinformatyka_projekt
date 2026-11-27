@@ -5,13 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teleinformatyka – Sieci i Systemy Przyszłości</title>
     <style>
-        /* Paleta lawendowo-fioletowa */
         :root {
-            --primary: #1e1b4b;      /* Głęboki fioletowo-granatowy */
-            --accent: #7c3aed;       /* Żywy fiolet */
-            --accent-hover: #6d28d9; /* Ciemniejszy fiolet po najechaniu */
-            --lavender-light: #c4b5fd; /* Jasna lawenda */
-            --bg-light: #f5f3ff;     /* Bardzo jasne lawendowe tło */
+            --primary: #1e1b4b;
+            --accent: #7c3aed;
+            --accent-hover: #6d28d9;
+            --lavender-light: #c4b5fd;
+            --bg-light: #f5f3ff;
             --text-dark: #1e1b4b;
             --text-muted: #5b5575;
             --white: #ffffff;
@@ -31,7 +30,6 @@
             background-color: var(--bg-light);
         }
 
-        /* Nawigacja */
         header {
             background-color: var(--primary);
             color: var(--white);
@@ -65,22 +63,17 @@
             color: var(--white);
             text-decoration: none;
             font-weight: 500;
-            transition: color 0.3s;
         }
 
         nav a:hover {
             color: var(--lavender-light);
         }
 
-        /* Sekcja powitalna (Hero) z geometrycznym wzorem sieciowym */
         .hero {
-            background-color: var(--primary);
-            background-image: 
-                radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.4) 0%, transparent 50%),
-                radial-gradient(circle at 80% 30%, rgba(196, 181, 253, 0.25) 0%, transparent 50%);
+            background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%);
             color: var(--white);
             text-align: center;
-            padding: 5.5rem 1.5rem;
+            padding: 5rem 1.5rem;
             border-bottom: 4px solid var(--accent);
         }
 
@@ -104,7 +97,6 @@
             border-radius: 6px;
             text-decoration: none;
             font-weight: bold;
-            transition: background 0.3s;
             border: none;
             cursor: pointer;
             font-size: 1rem;
@@ -114,7 +106,6 @@
             background-color: var(--accent-hover);
         }
 
-        /* Kontener główny */
         .container {
             max-width: 1100px;
             margin: 0 auto;
@@ -128,7 +119,6 @@
             color: var(--primary);
         }
 
-        /* Siatka kart */
         .grid-cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -141,29 +131,14 @@
             overflow: hidden;
             box-shadow: 0 4px 10px rgba(30, 27, 75, 0.06);
             border-top: 4px solid var(--accent);
-            transition: transform 0.2s;
-            display: flex;
-            flex-direction: column;
         }
 
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        .card-banner {
+        .card img {
             width: 100%;
-            height: 160px;
-            background: linear-gradient(135deg, #2e1065 0%, #5b21b6 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-        }
-
-        .card-banner svg {
-            width: 80px;
-            height: 80px;
-            stroke: var(--lavender-light);
+            height: 190px;
+            object-fit: cover;
+            display: block;
+            background-color: #2e1065;
         }
 
         .card-content {
@@ -175,7 +150,6 @@
             color: var(--primary);
         }
 
-        /* Tabela porównawcza */
         .table-wrapper {
             overflow-x: auto;
             background: var(--white);
@@ -199,11 +173,6 @@
             color: var(--white);
         }
 
-        tr:hover {
-            background-color: #f5f3ff;
-        }
-
-        /* Sekcja interaktywna (Kalkulator) */
         .calculator-box {
             background: var(--white);
             padding: 2rem;
@@ -224,7 +193,7 @@
             font-weight: 600;
         }
 
-        .form-group input, .form-group select {
+        .form-group input {
             width: 100%;
             padding: 0.7rem;
             border: 1px solid #cbd5e1;
@@ -238,10 +207,8 @@
             background-color: #ede9fe;
             border-left: 4px solid var(--accent);
             font-weight: bold;
-            display: none;
         }
 
-        /* Stopka */
         footer {
             background-color: var(--primary);
             color: var(--lavender-light);
@@ -249,22 +216,10 @@
             padding: 2rem 1rem;
             margin-top: 3rem;
         }
-
-        /* Responsywność */
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            .hero h1 {
-                font-size: 1.8rem;
-            }
-        }
     </style>
 </head>
 <body>
 
-    <!-- Pasek nawigacji -->
     <header>
         <div class="logo">Tele<span>informatyka</span></div>
         <nav>
@@ -276,29 +231,19 @@
         </nav>
     </header>
 
-    <!-- Sekcja główna -->
     <section class="hero">
         <h1>Teleinformatyka i Nowoczesne Sieci</h1>
         <p>Dziedzina łącząca informatykę oraz telekomunikację. Poznaj fundamenty przesyłania danych, architektury sieciowe oraz technologie, które łączą współczesny świat.</p>
         <a href="#obszary" class="btn">Poznaj zagadnienia</a>
     </section>
 
-    <!-- Sekcja 1: Główne filary -->
     <main class="container">
         <section id="obszary">
             <h2 class="section-title">Kluczowe obszary teleinformatyki</h2>
             <div class="grid-cards">
                 
                 <article class="card">
-                    <div class="card-banner">
-                        <!-- Grafika wektorowa: Sieci komputerowe -->
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                            <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                            <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                        </svg>
-                    </div>
+                    <img src="https://wikimedia.org" alt="Kable sieciowe w szafie serwerowej">
                     <div class="card-content">
                         <h3>Sieci Komputerowe</h3>
                         <p>Projektowanie, konfiguracja i administracja sieciami LAN, WAN oraz WLAN. Routing, przełączanie pakietów oraz model warstwowy ISO/OSI i TCP/IP.</p>
@@ -306,15 +251,7 @@
                 </article>
 
                 <article class="card">
-                    <div class="card-banner">
-                        <!-- Grafika wektorowa: Systemy telekomunikacyjne -->
-                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
-                            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
-                            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
-                            <line x1="12" y1="20" x2="12.01" y2="20"></line>
-                        </svg>
-                    </div>
+                    <img src="https://wikimedia.org" alt="Światłowody telekomunikacyjne">
                     <div class="card-content">
                         <h3>Systemy Telekomunikacyjne</h3>
                         <p>Transmisja sygnałów w mediach przewodowych (światłowody, skrętka) oraz bezprzewodowych (sieci komórkowe 5G, łączność satelitarna, Wi-Fi 6/7).</p>
@@ -322,5 +259,108 @@
                 </article>
 
                 <article class="card">
-                    <div class="card-banner">
-                        <!-- Grafika wektorowa: Cyberbezpieczeństwo -->
+                    <img src="https://wikimedia.org" alt="Bezpieczna serwerownia">
+                    <div class="card-content">
+                        <h3>Cyberbezpieczeństwo</h3>
+                        <p>Ochrona integralności i poufności przesyłanych danych. Szyfrowanie (TLS/SSL), zapory sieciowe (Firewall), sieci VPN oraz wykrywanie włamań (IDS/IPS).</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="protokoly" style="margin-top: 4rem;">
+            <h2 class="section-title">Wybrane protokoły sieciowe</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Protokół</th>
+                            <th>Warstwa (TCP/IP)</th>
+                            <th>Domyślny port</th>
+                            <th>Zastosowanie</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>HTTP / HTTPS</strong></td>
+                            <td>Aplikacji</td>
+                            <td>80 / 443</td>
+                            <td>Przesyłanie stron internetowych i komunikacja API.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>SSH</strong></td>
+                            <td>Aplikacji</td>
+                            <td>22</td>
+                            <td>Bezpieczne, szyfrowane zdalne logowanie do serwerów i routerów.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DNS</strong></td>
+                            <td>Aplikacji</td>
+                            <td>53</td>
+                            <td>Tłumaczenie nazw domenowych na adresy IP.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>TCP</strong></td>
+                            <td>Transportowa</td>
+                            <td>-</td>
+                            <td>Niezawodne, połączeniowe przesyłanie segmentów danych.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>IP (v4 / v6)</strong></td>
+                            <td>Internetu</td>
+                            <td>-</td>
+                            <td>Adresacja hostów i trasowanie (routing) pakietów w sieci.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="kalkulator" style="margin-top: 4rem;">
+            <h2 class="section-title">Kalkulator czasu transmisji danych</h2>
+            <div class="calculator-box">
+                <p style="margin-bottom: 1.2rem; color: var(--text-muted);">Oblicz teoretyczny czas przesyłania pliku przez łącze o zadanej przepustowości (1 Bajt = 8 bitów).</p>
+                
+                <div class="form-group">
+                    <label for="rozmiar">Rozmiar pliku (w MB):</label>
+                    <input type="number" id="rozmiar" value="500" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="predkosc">Przepustowość łącza (w Mb/s):</label>
+                    <input type="number" id="predkosc" value="100" min="1">
+                </div>
+
+                <button type="button" class="btn" id="przycisk-oblicz">Oblicz czas pobierania</button>
+
+                <div id="wynik">Kliknij przycisk powyżej, aby obliczyć wynik.</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Projekt zaliczeniowy – Podstawy Technologii Webowych | Kierunek: Teleinformatyka</p>
+    </footer>
+
+    <script>
+        document.getElementById('przycisk-oblicz').addEventListener('click', function() {
+            var rozmiarMB = parseFloat(document.getElementById('rozmiar').value);
+            var predkoscMbps = parseFloat(document.getElementById('predkosc').value);
+            var wynikDiv = document.getElementById('wynik');
+
+            if (isNaN(rozmiarMB) || isNaN(predkoscMbps) || rozmiarMB <= 0 || predkoscMbps <= 0) {
+                wynikDiv.innerHTML = 'Wprowadź poprawne wartości większe od zera.';
+                return;
+            }
+
+            var rozmiarMb = rozmiarMB * 8;
+            var czasSekundy = (rozmiarMb / predkoscMbps).toFixed(2);
+            var czasMinuty = (czasSekundy / 60).toFixed(2);
+
+            wynikDiv.innerHTML = 'Teoretyczny czas transmisji: <strong>' + czasSekundy + ' sek.</strong> (' + czasMinuty + ' min.)';
+        });
+    </script>
+
+</body>
+</html>
