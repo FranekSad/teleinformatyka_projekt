@@ -5,13 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Teleinformatyka – Sieci i Systemy Przyszłości</title>
     <style>
+        /* Paleta lawendowo-fioletowa */
         :root {
-            --primary: #0f172a;      
-            --accent: #0284c7;      
-            --accent-hover: #0369a1;
-            --bg-light: #f8fafc;
-            --text-dark: #1e293b;
-            --text-muted: #64748b;
+            --primary: #1e1b4b;      /* Głęboki fioletowo-granatowy */
+            --accent: #7c3aed;       /* Żywy fiolet */
+            --accent-hover: #6d28d9; /* Ciemniejszy fiolet po najechaniu */
+            --lavender-light: #c4b5fd; /* Jasna lawenda */
+            --bg-light: #f5f3ff;     /* Bardzo jasne lawendowe tło */
+            --text-dark: #1e1b4b;
+            --text-muted: #5b5575;
             --white: #ffffff;
         }
 
@@ -29,12 +31,7 @@
             background-color: var(--bg-light);
         }
 
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-        }
-
+        /* Nawigacja */
         header {
             background-color: var(--primary);
             color: var(--white);
@@ -45,7 +42,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 10px rgba(30, 27, 75, 0.2);
         }
 
         .logo {
@@ -55,7 +52,7 @@
         }
 
         .logo span {
-            color: #c4b5fd;
+            color: var(--lavender-light);
         }
 
         nav ul {
@@ -72,16 +69,19 @@
         }
 
         nav a:hover {
-            color: #c4b5fd;
+            color: var(--lavender-light);
         }
 
-        /* Sekcja powitalna (Hero) z przyciemnionym tłem graficznym */
+        /* Sekcja powitalna (Hero) z geometrycznym wzorem sieciowym */
         .hero {
-            background: linear-gradient(rgba(30, 27, 75, 0.88), rgba(88, 28, 135, 0.82)),
-                        url('https://unsplash.com') center/cover no-repeat;
+            background-color: var(--primary);
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 80% 30%, rgba(196, 181, 253, 0.25) 0%, transparent 50%);
             color: var(--white);
             text-align: center;
-            padding: 6rem 1.5rem;
+            padding: 5.5rem 1.5rem;
+            border-bottom: 4px solid var(--accent);
         }
 
         .hero h1 {
@@ -107,6 +107,7 @@
             transition: background 0.3s;
             border: none;
             cursor: pointer;
+            font-size: 1rem;
         }
 
         .btn:hover {
@@ -127,7 +128,7 @@
             color: var(--primary);
         }
 
-        /* Siatka kart (CSS Grid) */
+        /* Siatka kart */
         .grid-cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -138,7 +139,7 @@
             background: var(--white);
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(30, 27, 75, 0.06);
             border-top: 4px solid var(--accent);
             transition: transform 0.2s;
             display: flex;
@@ -149,10 +150,20 @@
             transform: translateY(-5px);
         }
 
-        .card-img {
+        .card-banner {
             width: 100%;
-            height: 180px;
-            object-fit: cover;
+            height: 160px;
+            background: linear-gradient(135deg, #2e1065 0%, #5b21b6 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .card-banner svg {
+            width: 80px;
+            height: 80px;
+            stroke: var(--lavender-light);
         }
 
         .card-content {
@@ -169,7 +180,7 @@
             overflow-x: auto;
             background: var(--white);
             border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(30, 27, 75, 0.06);
         }
 
         table {
@@ -180,7 +191,7 @@
 
         th, td {
             padding: 1rem;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #ede9fe;
         }
 
         th {
@@ -189,7 +200,7 @@
         }
 
         tr:hover {
-            background-color: #f1f5f9;
+            background-color: #f5f3ff;
         }
 
         /* Sekcja interaktywna (Kalkulator) */
@@ -199,7 +210,8 @@
             border-radius: 8px;
             max-width: 600px;
             margin: 0 auto;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            box-shadow: 0 4px 15px rgba(30, 27, 75, 0.08);
+            border-top: 4px solid var(--accent);
         }
 
         .form-group {
@@ -212,7 +224,7 @@
             font-weight: 600;
         }
 
-        .form-group input {
+        .form-group input, .form-group select {
             width: 100%;
             padding: 0.7rem;
             border: 1px solid #cbd5e1;
@@ -232,13 +244,13 @@
         /* Stopka */
         footer {
             background-color: var(--primary);
-            color: #94a3b8;
+            color: var(--lavender-light);
             text-align: center;
             padding: 2rem 1rem;
             margin-top: 3rem;
         }
 
-        /* Responsywność dla telefonów */
+        /* Responsywność */
         @media (max-width: 600px) {
             header {
                 flex-direction: column;
@@ -254,7 +266,7 @@
 
     <!-- Pasek nawigacji -->
     <header>
-                <div class="logo">Tele<span>informatyka</span></div>
+        <div class="logo">Tele<span>informatyka</span></div>
         <nav>
             <ul>
                 <li><a href="#obszary">Obszary</a></li>
@@ -278,7 +290,15 @@
             <div class="grid-cards">
                 
                 <article class="card">
-                    <img class="card-img" src="https://unsplash.com" alt="Kable sieciowe podłączone do przełącznika">
+                    <div class="card-banner">
+                        <!-- Grafika wektorowa: Sieci komputerowe -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                            <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                            <line x1="6" y1="18" x2="6.01" y2="18"></line>
+                        </svg>
+                    </div>
                     <div class="card-content">
                         <h3>Sieci Komputerowe</h3>
                         <p>Projektowanie, konfiguracja i administracja sieciami LAN, WAN oraz WLAN. Routing, przełączanie pakietów oraz model warstwowy ISO/OSI i TCP/IP.</p>
@@ -286,7 +306,15 @@
                 </article>
 
                 <article class="card">
-                    <img class="card-img" src="https://unsplash.com" alt="Wizualizacja transmisji danych i sygnałów">
+                    <div class="card-banner">
+                        <!-- Grafika wektorowa: Systemy telekomunikacyjne -->
+                        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                        </svg>
+                    </div>
                     <div class="card-content">
                         <h3>Systemy Telekomunikacyjne</h3>
                         <p>Transmisja sygnałów w mediach przewodowych (światłowody, skrętka) oraz bezprzewodowych (sieci komórkowe 5G, łączność satelitarna, Wi-Fi 6/7).</p>
@@ -294,34 +322,5 @@
                 </article>
 
                 <article class="card">
-                    <img class="card-img" src="https://unsplash.com" alt="Kłódka symbolizująca cyberbezpieczeństwo">
-                    <div class="card-content">
-                        <h3>Cyberbezpieczeństwo</h3>
-                        <p>Ochrona integralności i poufności przesyłanych danych. Szyfrowanie (TLS/SSL), zapory sieciowe (Firewall), sieci VPN oraz wykrywanie włamań (IDS/IPS).</p>
-                    </div>
-                </article>
-
-            </div>
-        </section>
-
-        <!-- Sekcja 2: Tabela porównawcza -->
-        <section id="protokoly" style="margin-top: 4rem;">
-            <h2 class="section-title">Wybrane protokoły sieciowe</h2>
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Protokół</th>
-                            <th>Warstwa (TCP/IP)</th>
-                            <th>Domyślny port</th>
-                            <th>Zastosowanie</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><strong>HTTP / HTTPS</strong></td>
-                            <td>Aplikacji</td>
-                            <td>80 / 443</td>
-                            <td>Przesyłanie stron internetowych i komunikacja API.</td>
-                        </tr>
-                        <tr>
+                    <div class="card-banner">
+                        <!-- Grafika wektorowa: Cyberbezpieczeństwo -->
